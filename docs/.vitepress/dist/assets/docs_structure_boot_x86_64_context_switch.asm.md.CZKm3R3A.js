@@ -1,0 +1,42 @@
+import{_ as a,o as n,c as p,ag as e}from"./chunks/framework.CrXGS008.js";const u=JSON.parse('{"title":"تبديل السياق context_switch.asm","description":"","frontmatter":{},"headers":[],"relativePath":"docs/structure/boot/x86_64/context_switch.asm.md","filePath":"docs/structure/boot/x86_64/context_switch.asm.md"}'),l={name:"docs/structure/boot/x86_64/context_switch.asm.md"};function c(o,s,t,i,r,d){return n(),p("div",null,[...s[0]||(s[0]=[e(`<h1 id="تبديل-السياق-context-switch-asm" tabindex="-1">تبديل السياق <code>context_switch.asm</code> <a class="header-anchor" href="#تبديل-السياق-context-switch-asm" aria-label="Permalink to &quot;تبديل السياق \`context_switch.asm\`&quot;">​</a></h1><p>هذا الملف هو <strong>المحرك الفيزيائي لتعدد المهام (Multitasking)</strong> في نواة Nawah. يتولى حفظ حالة العملية الحالية وتبديل المعالج لتشغيل عملية أخرى.</p><hr><h2 id="🎯-دور-الملف-في-معمارية-النواة" tabindex="-1">🎯 دور الملف في معمارية النواة <a class="header-anchor" href="#🎯-دور-الملف-في-معمارية-النواة" aria-label="Permalink to &quot;🎯 دور الملف في معمارية النواة&quot;">​</a></h2><p>عندما يقرر المجدول (<code>Scheduler</code>) الانتقال من عملية إلى أخرى (مثلاً انتهاء المهلة الزمنية عبر مقاطعة التايمر، أو انتظار رسالة IPC):</p><ol><li>يجب حفظ جميع المسجلات التي تعتمد عليها الدالة (<code>Callee-saved registers</code>).</li><li>حفظ مؤشر المكدس الحالي في بنية بيانات المهمة القديمة (<code>Task.context.rsp</code>).</li><li>تبديل مؤشر المكدس <code>RSP</code> ليشير إلى مكدس العملية الجديدة.</li><li>تبديل جدول الصفحات <code>CR3</code> لعزل فضاء العناوين.</li><li>استعادة مسجلات العملية الجديدة والقفز لنقطة توقفها السابقة عبر تعليمة <code>ret</code>.</li></ol><hr><h2 id="📜-الكود-الكامل-للملف" tabindex="-1">📜 الكود الكامل للملف <a class="header-anchor" href="#📜-الكود-الكامل-للملف" aria-label="Permalink to &quot;📜 الكود الكامل للملف&quot;">​</a></h2><div class="language-nasm vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">nasm</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>global context_switch</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>section .text</span></span>
+<span class="line"><span>bits 64</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>context_switch:</span></span>
+<span class="line"><span>    ; ── 1. حفظ سياق العملية القديمة ───────────────────────</span></span>
+<span class="line"><span>    push rbx</span></span>
+<span class="line"><span>    push rbp</span></span>
+<span class="line"><span>    push r12</span></span>
+<span class="line"><span>    push r13</span></span>
+<span class="line"><span>    push r14</span></span>
+<span class="line"><span>    push r15</span></span>
+<span class="line"><span>    pushfq                      ; حفظ RFLAGS</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; 2. حفظ RSP القديم في المؤشر الممرر في rdi</span></span>
+<span class="line"><span>    mov [rdi], rsp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; ── 3. التبديل لمكدس العملية الجديدة أولاً! ──────────</span></span>
+<span class="line"><span>    ; 🔴 تنبيه أمني حرج (CVE-N2):</span></span>
+<span class="line"><span>    ; يجب تبديل RSP قبل تبديل CR3 لأن مكدس النواة مربوط في كلا الجدولين،</span></span>
+<span class="line"><span>    ; بينما لو بدلنا CR3 أولاً، سنفقد الوصول للمكدس الحالي مما يسبب Page Fault فوري!</span></span>
+<span class="line"><span>    mov rsp, rsi                ; RSP = new_rsp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; ── 4. تبديل مسجل CR3 (فضاء العناوين) ─────────────────</span></span>
+<span class="line"><span>    mov rax, cr3</span></span>
+<span class="line"><span>    cmp rax, rdx</span></span>
+<span class="line"><span>    je .same_cr3</span></span>
+<span class="line"><span>    mov cr3, rdx                ; تحميل CR3 العملية الجديدة (Flush TLB)</span></span>
+<span class="line"><span>.same_cr3:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; ── 5. استعادة سياق العملية الجديدة ───────────────────</span></span>
+<span class="line"><span>    popfq                       ; استعادة RFLAGS</span></span>
+<span class="line"><span>    pop r15</span></span>
+<span class="line"><span>    pop r14</span></span>
+<span class="line"><span>    pop r13</span></span>
+<span class="line"><span>    pop r12</span></span>
+<span class="line"><span>    pop rbp</span></span>
+<span class="line"><span>    pop rbx</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; 6. العودة للتنفيذ</span></span>
+<span class="line"><span>    ret</span></span></code></pre></div><hr><h2 id="⚠️-الخطأ-الحرج-رقم-15-وترتيب-rsp-cr3" tabindex="-1">⚠️ الخطأ الحرج رقم 15 وترتيب RSP / CR3 <a class="header-anchor" href="#⚠️-الخطأ-الحرج-رقم-15-وترتيب-rsp-cr3" aria-label="Permalink to &quot;⚠️ الخطأ الحرج رقم 15 وترتيب RSP / CR3&quot;">​</a></h2><p>أثناء التدقيق الأمني في المرحلة السابعة لعزل الذاكرة بـ <code>CR3</code> مستقل لكل عملية:</p><ul><li>اكتشفنا ثغرة معمارية حرجة إذا قمنا بتحميل <code>mov cr3, rdx</code> قبل <code>mov rsp, rsi</code>.</li><li><strong>السبب:</strong> عند تغيير <code>CR3</code>، تنفصل خرائط الذاكرة وتصبح الصفحات الخاصة بالعملية السابقة غير مرئية. فإذا كان المعالج لا يزال يستخدم مكدس العملية السابقة، فإن أول عملية قراءة أو كتابة ستؤدي إلى <code>Double Fault (#DF)</code> ثم إعادة تشغيل النظام فوراً.</li><li><strong>الحل المعماري:</strong> نقوم بتبديل <code>RSP</code> إلى مكدس العملية الجديدة أولاً (وهو مكدس مضمون ومربوط ومحمي في كل فضاءات العناوين <code>Cross-mapped</code>)، ثم نبدل مسجل <code>CR3</code> بكل أمان.</li></ul>`,13)])])}const _=a(l,[["render",c]]);export{u as __pageData,_ as default};

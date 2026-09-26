@@ -1,0 +1,304 @@
+.module-box {
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.module-title {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--vp-c-brand-1);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+/* Let's also move other custom styles here to prevent this error elsewhere */
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.doc-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: all 0.25s ease;
+}
+.doc-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+.doc-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.doc-details h3 {
+  margin: 0 0 0.5rem 0 !important;
+  font-size: 1.2rem;
+  color: var(--vp-c-text-1);
+  font-weight: 700;
+  border: none !important;
+  padding: 0 !important;
+}
+.doc-details p {
+  margin: 0 !important;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+}
+
+.nawah-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.nawah-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: all 0.25s ease;
+}
+.nawah-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+.n-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+.n-details h3 {
+  margin: 0 0 0.75rem 0 !important;
+  font-size: 1.35rem;
+  color: var(--vp-c-text-1);
+  font-weight: 700;
+  border: none !important;
+  padding: 0 !important;
+}
+.n-details p {
+  margin: 0 !important;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+/* CSS For Folders Grid */
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.folder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.folder-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.folder-card.standalone {
+  border-color: var(--vp-c-brand-soft);
+  background: var(--vp-c-bg-mute);
+}
+
+.f-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.f-details h3 {
+  margin: 0 0 0.5rem 0 !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  border: none !important;
+  padding: 0 !important;
+}
+
+.f-details p {
+  margin: 0 !important;
+  font-size: 0.9rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+}
+
+/* CSS For Files Grid inside Folders */
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.file-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: all 0.2s ease;
+}
+
+.file-card:hover {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+}
+
+.file-icon {
+  font-size: 1.5rem;
+}
+
+.file-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  font-weight: bold;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* File Card Description */
+.file-card {
+  display: flex;
+  flex-direction: column; /* Changed to column to hold description */
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.25rem;
+}
+.file-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+.file-desc {
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+
+/* CSS For Milestones (Main and Nawah) */
+.milestones-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.milestone-card {
+  display: block;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  text-decoration: none !important;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.milestone-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 10px 30px rgba(96, 165, 250, 0.1);
+}
+
+.m-date-bar {
+  background: var(--vp-c-bg-mute);
+  padding: 0.6rem 1.2rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+}
+
+.m-tz {
+  margin-right: auto; /* Pushes timezone to the left in RTL */
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  padding: 0.1rem 0.6rem;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.m-divider {
+  color: var(--vp-c-divider);
+}
+
+.m-content {
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.m-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.m-details h3 {
+  margin: 0 !important;
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  font-family: 'Cairo', sans-serif;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.m-details p {
+  margin: 0.4rem 0 0 !important;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-2);
+  font-family: 'Cairo', sans-serif;
+}

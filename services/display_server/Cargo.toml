@@ -1,0 +1,16 @@
+[package]
+name    = "display_server"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "display_server"
+path = "src/main.rs"
+
+[dependencies]
+nawah_api = { path = "../../nawah/nawah_api" }
+
+[profile.release]
+panic     = "abort"
+opt-level = "s"
+lto       = true

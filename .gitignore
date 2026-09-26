@@ -1,0 +1,18 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# VitePress & Node
+/website/node_modules/
+/website/.vitepress/dist/
+/website/.vitepress/cache/
+
+# OS Build Artifacts
+/*.iso
+/build/
+/iso_root/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
