@@ -7,7 +7,7 @@ pub const MSG_SIZE: usize = 256;
 
 // ── ثوابت بروتوكول التسجيل مع init ─────────────────────────
 // مكرّرة هنا (نفس نمط vfs_server) — القيم تتطابق مع init/src/protocol.rs
-// TODO Phase 5+: نقل لـ `nawah_ipc` crate مشترك يقضي على التكرار كلياً
+// TODO Phase 5+: نقل لـ `qet4_ipc` crate مشترك يقضي على التكرار كلياً
 #[allow(dead_code)] pub const MSG_REGISTER: u8 = 0x01;
 #[allow(dead_code)] pub const MSG_ACK:      u8 = 0xFF;
 #[allow(dead_code)] pub const MSG_NAK:      u8 = 0xFE;
@@ -83,3 +83,51 @@ impl DisplayMsg {
         DisplayMsg { raw: m }
     }
 }
+
+// ══════════════════════════════════════════════════════════════
+// Phase 5 — Window Compositor Protocol
+// ══════════════════════════════════════════════════════════════
+
+/// إنشاء نافذة جديدة
+/// [0x10][flags][x_lo][x_hi][y_lo][y_hi][w_lo][w_hi][h_lo][h_hi][title(up to 246)]
+pub const DISP_WIN_CREATE: u8 = 0x10;
+
+/// إغلاق نافذة
+/// [0x11][wid]
+pub const DISP_WIN_CLOSE:  u8 = 0x11;
+
+/// تعبئة مستطيل داخل النافذة بلون صلب
+/// [0x12][wid][x_lo][x_hi][y_lo][y_hi][w_lo][w_hi][h_lo][h_hi][r][g][b]
+pub const DISP_WIN_FILL:   u8 = 0x12;
+
+/// كتابة سطر نص داخل النافذة
+/// [0x13][wid][x_lo][x_hi][y_lo][y_hi][r][g][b][br][bg][bb][text(up to 244)]
+pub const DISP_WIN_TEXT:   u8 = 0x13;
+
+/// تحديث عنوان شريط النافذة
+/// [0x14][wid][text(up to 254)]
+pub const DISP_WIN_TITLE:  u8 = 0x14;
+
+/// رد: نافذة أُنشئت بنجاح — [0xF0][wid]
+pub const DISP_WIN_CREATED: u8 = 0xF0;
+/// رد: خطأ — [0xF1][err_code]
+pub const DISP_WIN_ERR:    u8 = 0xF1;
+/// رد: تمّ — [0xF2]
+pub const DISP_WIN_OK:     u8 = 0xF2;
+
+// ── ثوابت الـ Compositor ─────────────────────────────────────
+pub const MAX_WINDOWS:    usize = 8;
+pub const TITLE_BAR_H:    u16   = 18;
+pub const WIN_BORDER:     u16   = 1;
+
+// ── ألوان ثابتة للنوافذ ──────────────────────────────────────
+pub const WIN_COLORS: [(u8,u8,u8); 8] = [
+    (0x20, 0x60, 0xC0),  // أزرق  — window 0
+    (0x20, 0x90, 0x40),  // أخضر  — window 1
+    (0x90, 0x30, 0x20),  // أحمر  — window 2
+    (0x70, 0x20, 0x90),  // بنفسجي
+    (0x10, 0x80, 0x90),  // سماوي
+    (0x90, 0x70, 0x10),  // ذهبي
+    (0x90, 0x30, 0x60),  // وردي
+    (0x30, 0x60, 0x30),  // زيتي
+];
