@@ -1,0 +1,9 @@
+[package]
+name = "libtamra"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+qet4_abi = { path = "../../../qet4/abi" }
+tamra_proto = { path = "../tamra_proto" }

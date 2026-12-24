@@ -1,0 +1,11 @@
+[package]
+name = "tamra_ipc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+qet4_abi = { path = "../../../qet4/abi" }
+tamra_proto = { path = "../tamra_proto" }
+tamra_ring = { path = "../tamra_ring" }
+libtamra = { path = "../libtamra" }

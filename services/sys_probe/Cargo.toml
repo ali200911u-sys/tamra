@@ -1,0 +1,17 @@
+[package]
+name = "sys_probe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sys_probe"
+path = "src/main.rs"
+
+[dependencies]
+qet4_abi = { path = "../../../qet4/abi" }
+tamra_proto = { path = "../../crates/tamra_proto" }
+libtamra = { path = "../../crates/libtamra" }
+tamra_ipc = { path = "../../crates/tamra_ipc" }
+display_fb = { path = "../display/fb" }
+display_gfx = { path = "../display/gfx" }

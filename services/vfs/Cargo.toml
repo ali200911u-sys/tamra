@@ -1,0 +1,18 @@
+[package]
+name = "vfs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vfs"
+path = "src/main.rs"
+
+[dependencies]
+qet4_abi = { path = "../../../qet4/abi" }
+tamra_proto = { path = "../../crates/tamra_proto" }
+libtamra = { path = "../../crates/libtamra" }
+tamra_ipc = { path = "../../crates/tamra_ipc" }
+vfs_core = { path = "core" }
+vfs_ramfs = { path = "ramfs" }
+vfs_q4rd = { path = "q4rd" }

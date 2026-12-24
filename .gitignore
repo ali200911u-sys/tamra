@@ -16,3 +16,8 @@
 .idea/
 .vscode/
 *.swp
+
+# Exclude websites and heavy build directories
+website/
+target/
+*.zip

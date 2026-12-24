@@ -1,16 +1,16 @@
 [package]
-name    = "init"
-version = "0.1.0"
-edition = "2021"
+name = "init"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
 
 [[bin]]
 name = "init"
 path = "src/main.rs"
 
 [dependencies]
-nawah_api = { path = "../../nawah/nawah_api" }
-
-[profile.release]
-panic     = "abort"
-opt-level = "s"
-lto       = true
+qet4_abi = { path = "../../../qet4/abi" }
+tamra_proto = { path = "../../crates/tamra_proto" }
+libtamra = { path = "../../crates/libtamra" }
+tamra_ipc = { path = "../../crates/tamra_ipc" }
+init_core = { path = "core" }

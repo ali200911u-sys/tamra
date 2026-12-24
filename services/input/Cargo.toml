@@ -1,0 +1,17 @@
+[package]
+name = "input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "input"
+path = "src/main.rs"
+
+[dependencies]
+qet4_abi = { path = "../../../qet4/abi" }
+tamra_proto = { path = "../../crates/tamra_proto" }
+libtamra = { path = "../../crates/libtamra" }
+tamra_ipc = { path = "../../crates/tamra_ipc" }
+input_ps2 = { path = "ps2" }
+input_keymap = { path = "keymap" }

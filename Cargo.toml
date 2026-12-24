@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tamra_proto",
+    "crates/tamra_ring",
+    "crates/libtamra",
+    "crates/tamra_ipc",
+    "services/init/core",
+    "services/init",
+    "services/display/fb",
+    "services/display/gfx",
+    "services/display/comp",
+    "services/display",
+    "services/input/ps2",
+    "services/input/keymap",
+    "services/input",
+    "services/vfs/core",
+    "services/vfs/ramfs",
+    "services/vfs/q4rd",
+    "services/vfs",
+    "services/dsd/core",
+    "services/dsd",
+    "services/sys_probe",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "LicenseRef-Custom"
+
+[profile.dev]
+panic = "abort"
+opt-level = 1
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true

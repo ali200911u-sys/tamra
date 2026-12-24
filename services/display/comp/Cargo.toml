@@ -1,0 +1,11 @@
+[package]
+name = "display_comp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+qet4_abi = { path = "../../../../qet4/abi" }
+tamra_proto = { path = "../../../crates/tamra_proto" }
+display_fb = { path = "../fb" }
+display_gfx = { path = "../gfx" }

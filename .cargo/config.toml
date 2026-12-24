@@ -1,0 +1,10 @@
+[unstable]
+build-std = ["core", "alloc"]
+build-std-features = ["compiler-builtins-mem"]
+json-target-spec = true
+
+[build]
+target = "../qet4/x86_64-qet4-user.json"
+
+[target.'cfg(target_os = "none")']
+rustflags = ["-C", "link-arg=-T../qet4/boot/user.ld"]
